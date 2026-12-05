@@ -1,0 +1,51 @@
+/* 仅：分类/标签/归档(not-home-page) + 文章页(post-bg)，首页跳过 */
+#page-header.not-home-page,
+#page-header.post-bg {
+  background-position: center 80% !important;
+  height: 30vh !important;
+}
+
+/* 👉 分类/标签/归档页文字容器：垂直居中 */
+#page-header.not-home-page #page-site-info {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  bottom: auto !important;
+}
+
+/* 页眉遮罩（全部页眉生效，包含首页） */
+#page-header::before {
+  background: rgba(0,0,0,0.1) !important;
+}
+[data-theme="dark"] #page-header::before {
+  background: rgba(0,0,0,0.6) !important;
+}
+
+/* 页眉内所有文字统一立体阴影
+#site-title：标签/分类/相册标题
+.post-title：文章标题
+#page-site-info：副标题
+.post-meta：文章元信息（时间、分类、阅读数等）
+*/
+#page-header #site-title,
+#page-header .post-title,
+#page-header #page-site-info,
+#page-header .post-meta {
+  color: #ffffff !important;
+  font-family: "Noto Serif SC", serif !important;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.6) !important;
+}
+
+/* ------------------------------- */
+/* 外层容器 div.avatar-img：控制盒子大小、圆角、裁切 */
+.avatar-img {
+  width: 200px !important;
+  height: 170px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+/* 里面的 img：填满盒子，不变形 */
+.avatar-img img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
