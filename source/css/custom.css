@@ -162,56 +162,45 @@ html, body {
   }
 }
 
-/* Direct page layout / reading controls on the left; homepage remains untouched */
+
+
+/* Center page controls inside the main content card (never on the outer page edge) */
 #page-view-tools {
-  position: fixed;
-  left: 16px;
-  top: 42%;
-  z-index: 1002;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-#page-view-tools .page-view-tool {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-width: 112px;
-  padding: 11px 13px;
-  border: 1px solid rgba(120, 130, 150, .18);
-  border-radius: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+#page-view-tools .page-view-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 17px;
+  border: 1px solid rgba(120, 130, 150, .2);
+  border-radius: 999px;
   color: var(--font-color);
-  background: var(--card-bg, rgba(255,255,255,.88));
-  box-shadow: 0 5px 18px rgba(25, 35, 55, .10);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--card-bg, rgba(255,255,255,.92));
+  box-shadow: 0 3px 12px rgba(25, 35, 55, .07);
   cursor: pointer;
   font-size: 13px;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
 #page-view-tools .page-view-tool:hover {
-  transform: translateX(3px);
-  box-shadow: 0 8px 22px rgba(25, 35, 55, .16);
+  transform: translateY(-1px);
+  border-color: rgba(130, 110, 170, .45);
+  background: var(--card-bg, #fff);
 }
-#page-view-tools .page-view-tool i {
-  width: 16px;
-  text-align: center;
-}
-@media (max-width: 900px) {
-  #page-view-tools {
-    left: 8px;
-    top: auto;
-    bottom: 112px;
-  }
-  #page-view-tools .page-view-tool {
-    min-width: 42px;
-    width: 42px;
-    height: 42px;
-    justify-content: center;
-    padding: 0;
-    border-radius: 50%;
-  }
-  #page-view-tools .page-view-tool span {
-    display: none;
-  }
+#page-view-tools .page-view-tool i { width: 16px; text-align: center; }
+@media (max-width: 600px) {
+  #page-view-tools { gap: 8px; margin-bottom: 18px; padding: 0 8px; }
+  #page-view-tools .page-view-tool { min-height: 36px; padding: 7px 13px; font-size: 12px; }
 }
