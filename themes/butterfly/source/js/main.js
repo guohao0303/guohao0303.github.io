@@ -798,6 +798,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   })
 
+  // Page view controls live inside the main content card on inner pages.
+  const pageViewTools = document.getElementById('page-view-tools')
+  pageViewTools && pageViewTools.addEventListener('click', e => {
+    const $target = e.target.closest('[id]')
+    if ($target && rightSideFn[$target.id]) {
+      rightSideFn[$target.id](e.currentTarget, $target)
+    }
+  })
+
   /**
    * menu
    * 側邊欄sub-menu 展開/收縮
