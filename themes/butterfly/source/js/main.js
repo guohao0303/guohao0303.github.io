@@ -291,13 +291,15 @@ document.addEventListener('DOMContentLoaded', () => {
       gap: 5,
       isConstantSize: true,
       sizeRange: [150, 600],
-      // Re-layout when the container width changes, e.g. sidebar toggle or tab switch
-      useResizeObserver: hasResizeObserver,
-      observeChildren: hasResizeObserver,
-      autoResize: !hasResizeObserver,
+      // Avoid repeated relayout while remote images are still settling.
+      // Window resize is sufficient for this small personal gallery.
+      useResizeObserver: false,
+      observeChildren: false,
+      autoResize: true,
       // Keep every item mounted, so lazyload and lightbox are not re-run on scroll back
       useRecycle: false,
-      useTransform: true
+      // Stable positional layout instead of transform-based movement.
+      useTransform: false
     }
 
     const ig = new InfiniteGrid.JustifiedInfiniteGrid(container, igConfig)
@@ -718,17 +720,28 @@ document.addEventListener('DOMContentLoaded', () => {
       const $body = document.body
       const newEle = document.createElement('button')
 
+      const handleReadModeKeydown = e => {
+        if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+          e.preventDefault()
+          exitReadMode()
+        }
+      }
+
       const exitReadMode = () => {
         $body.classList.remove('read-mode')
         newEle.remove()
         newEle.removeEventListener('click', exitReadMode)
+        document.removeEventListener('keydown', handleReadModeKeydown)
       }
 
       $body.classList.add('read-mode')
       newEle.type = 'button'
       newEle.className = 'exit-readmode'
+      newEle.setAttribute('aria-label', '退出阅读模式')
+      newEle.title = '退出阅读模式（Esc）'
       newEle.innerHTML = '<i class="fas fa-sign-out-alt"></i>'
       newEle.addEventListener('click', exitReadMode)
+      document.addEventListener('keydown', handleReadModeKeydown)
       $body.appendChild(newEle)
       btf.addGlobalFn('pjaxSendOnce', exitReadMode, 'exitReadMode')
     },
@@ -790,6 +803,26 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.getElementById('rightside').addEventListener('click', e => {
+    const $target = e.target.closest('[id]')
+    if ($target && rightSideFn[$target.id]) {
+      rightSideFn[$target.id](e.currentTarget, $target)
+    }
+  })
+
+  // Page view controls live inside the main content card on inner pages.
+  const pageViewTools = document.getElementById('page-view-tools')
+  if (pageViewTools) {
+    const contentLayout = document.querySelector('#content-inner.layout')
+    if (contentLayout) {
+      // The first direct child is the main column on archive, category, tag,
+      // page and post templates; the aside is a separate direct child.
+      const mainColumn = Array.from(contentLayout.children).find(el => el.id !== 'aside-content')
+      if (mainColumn) mainColumn.prepend(pageViewTools)
+    }
+    // Never leave the toolbar inside the fixed bottom-right utility dock.
+    if (pageViewTools.closest('#rightside')) pageViewTools.remove()
+  }
+  pageViewTools && pageViewTools.addEventListener('click', e => {
     const $target = e.target.closest('[id]')
     if ($target && rightSideFn[$target.id]) {
       rightSideFn[$target.id](e.currentTarget, $target)

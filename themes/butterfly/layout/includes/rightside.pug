@@ -52,3 +52,13 @@ mixin rightsideItem(array)
     button#go-up(type="button" title=_p("rightside.back_to_top"))
       span.scroll-percent
       i.fas.fa-arrow-up
+
+  if globalPageType !== 'home'
+    #page-view-tools(aria-label="页面阅读设置")
+      button#hide-aside-btn.page-view-tool(type="button" title="切换单栏 / 双栏")
+        i.fas.fa-columns
+        span 单栏 / 双栏
+      if globalPageType === 'post' && readmode
+        button#readmode.page-view-tool(type="button" title="阅读模式")
+          i.fas.fa-book-open
+          span 阅读模式

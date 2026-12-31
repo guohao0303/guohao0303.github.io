@@ -1,0 +1,74 @@
+extends ../themes/butterfly/layout/includes/layout.pug
+
+block content
+  - page.aside = false
+  - const posts = page.posts.data || []
+  - const artworks = [url_for('/img/xcag.gif'), 'https://cdn.pixabay.com/photo/2023/08/15/05/13/anime-8191257_1280.jpg', 'https://cdn.pixabay.com/photo/2024/05/21/16/54/anime-landscape-8778603_1280.jpg', 'https://cdn.pixabay.com/photo/2022/12/01/04/34/sunset-7628289_1280.jpg']
+  - const postUrl = post => post.link || post.path
+  #anime-journal
+    section.aj-hero
+      img.aj-hero-image(src=artworks[0] alt='唯美动漫风景：阳光下的花海与云层' fetchpriority='high')
+      .aj-hero-overlay
+      .aj-hero-content
+        .aj-kicker A QUIET PLACE TO GROW
+        h1 热土之上，<br>自由生长。
+        p 把喜欢的风景、生活的片段和一路上的灵感，认真收藏。
+        a.aj-hero-cta(href=url_for('/archives/')) 开始探索 <span>↗</span>
+      .aj-hero-caption
+        span 01 / PERSONAL JOURNAL
+        span SCROLL TO DISCOVER ↓
+      .aj-hero-mark ✳
+
+    .aj-wrap
+      section.aj-intro
+        .aj-intro-label THE JOURNAL
+        .aj-intro-copy
+          h2 不只是一个博客。<br><em>是自己的小小世界。</em>
+          p 摄影、技术、日常与远方。这里收集那些不想匆匆忘记的瞬间。
+
+      section.aj-feature
+        .aj-feature-image
+          img(src=artworks[1] alt='动漫风格的黄昏小镇')
+          span.aj-image-index 02 — FEATURED MOOD
+        .aj-feature-copy
+          .aj-kicker A MOMENT TO REMEMBER
+          h2 把日子过成<br>喜欢的样子。
+          p 每一次记录，都是给未来自己的小小礼物。愿平凡的日常，也有值得回看的光。
+          a.aj-underlink(href=url_for('/gallery/')) 看看相册 <span>↗</span>
+
+      section.aj-stories
+        .aj-section-head
+          div
+            .aj-kicker NOTES & STORIES
+            h2 最近的记录
+          a.aj-all-link(href=url_for('/archives/')) 全部文章 <span>↗</span>
+        if posts.length
+          .aj-story-grid
+            each post, index in posts
+              - const art = artworks[(index + 2) % artworks.length]
+              article.aj-story-card
+                a.aj-story-art(href=url_for(postUrl(post)))
+                  img(src=art alt='动漫风景插画' loading='lazy')
+                  span.aj-story-no= ('0' + (index + 1)).slice(-2)
+                .aj-story-meta
+                  span= date(post.date, 'YYYY.MM.DD')
+                h3
+                  a(href=url_for(postUrl(post)))= post.title
+                p= post.description || '把生活里值得珍藏的瞬间，认真记录下来。'
+                a.aj-read(href=url_for(postUrl(post))) 阅读故事 <span>→</span>
+        else
+          .aj-empty 新的故事，正在路上。
+
+      section.aj-quote
+        img(src=artworks[2] alt='月夜樱花与山谷' loading='lazy')
+        .aj-quote-shade
+        .aj-quote-content
+          .aj-kicker A NOTE TO MYSELF
+          p “愿一切为之努力的事，<br>皆有所成。”
+          span KEEP GROWING, AT YOUR OWN PACE.
+
+      section.aj-bottom
+        div
+          .aj-kicker UNTIL THE NEXT STORY
+          h2 世界很大，<br>慢慢记录。
+        a(href=url_for('/about/')) 认识一下我 <span>↗</span>

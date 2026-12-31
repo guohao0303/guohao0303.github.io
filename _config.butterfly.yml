@@ -14,14 +14,12 @@ nav:
   display_title: true
   display_post_title: true
   # Whether to fix navigation bar
-  fixed: false
+  fixed: true
 
 
 menu:
-  # Home: / || fas fa-home
-  # List||fas fa-list:
-  #   Music: /music/ || fas fa-music
-  #   Movie: /movies/ || fas fa-video
+  首页: / || fas fa-house
+  归档: /archives/ || fas fa-box-archive
   相册: /gallery/ || fas fa-images
 
 
@@ -63,7 +61,7 @@ social:
 # Image Settings
 # --------------------------------------
 
-favicon: /img/favicon.png
+favicon: /img/favicon.svg
 
 avatar:
   img: /img/bzxj.jpg
@@ -76,7 +74,7 @@ disable_top_img: false
 default_top_img: /img/lantiancaodi.png
 
 # The banner image of index page
-index_img: /img/xcag.gif
+index_img: https://cdn.pixabay.com/photo/2022/12/01/04/43/girl-7628308_1280.jpg
 
 # The banner image of archive page
 archive_img:
@@ -156,7 +154,7 @@ post_meta:
 # The position of site info, eg: 300px/300em/300rem/10%
 index_site_info_top:
 # The height of top_img, eg: 300px/300em/300rem
-index_top_img_height:
+index_top_img_height: 82vh
 
 # The subtitle on homepage
 subtitle:
@@ -184,7 +182,7 @@ subtitle:
 # 5: Info displayed on the cover
 # 6: Masonry layout - Cover on top, info on the bottom
 # 7: Masonry layout - Info displayed on the cover
-index_layout: 6
+index_layout: 3
 
 # Display the article introduction on homepage
 # 1: description
@@ -294,7 +292,7 @@ aside:
     category: true
   card_author:
     enable: true
-    description: '分享，记录。'
+    description: '记录生活，也记录热爱。'
     button:
       enable: true
       icon: fab fa-github
@@ -302,7 +300,7 @@ aside:
       link: https://github.com/guohao0303
   card_announcement:
     enable: true
-    content: This is my Blog
+    content: 欢迎来到我的小小数字花园。
   card_recent_post:
     enable: true
     # If set 0 will show all
@@ -934,8 +932,8 @@ clickShowText:
 # Choose: fancybox / medium_zoom
 # https://github.com/francoischalifour/medium-zoom
 # https://fancyapps.com/fancybox/
-# Leave it empty if you don't need lightbox
-lightbox:
+# Enable click-to-open gallery images
+lightbox: fancybox
 
 # --------------------------------------
 # Tag Plugins settings
@@ -1080,6 +1078,7 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/post-header.css">
+    - <link rel="stylesheet" href="/css/custom.css">
   bottom:
     # - <script src="xxxx"></script>
 
