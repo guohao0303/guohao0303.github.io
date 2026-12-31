@@ -291,13 +291,15 @@ document.addEventListener('DOMContentLoaded', () => {
       gap: 5,
       isConstantSize: true,
       sizeRange: [150, 600],
-      // Re-layout when the container width changes, e.g. sidebar toggle or tab switch
-      useResizeObserver: hasResizeObserver,
-      observeChildren: hasResizeObserver,
-      autoResize: !hasResizeObserver,
+      // Avoid repeated relayout while remote images are still settling.
+      // Window resize is sufficient for this small personal gallery.
+      useResizeObserver: false,
+      observeChildren: false,
+      autoResize: true,
       // Keep every item mounted, so lazyload and lightbox are not re-run on scroll back
       useRecycle: false,
-      useTransform: true
+      // Stable positional layout instead of transform-based movement.
+      useTransform: false
     }
 
     const ig = new InfiniteGrid.JustifiedInfiniteGrid(container, igConfig)
