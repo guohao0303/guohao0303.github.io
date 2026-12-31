@@ -56,8 +56,6 @@ block content
                   span.aj-story-no= ('0' + (index + 1)).slice(-2)
                 .aj-story-meta
                   span= date(post.date, 'YYYY.MM.DD')
-                  if post.categories && post.categories.length
-                    span= post.categories.first().name
                 h3
                   a(href=url_for(postUrl(post)))= post.title
                 p= post.description || '把生活里值得珍藏的瞬间，认真记录下来。'
