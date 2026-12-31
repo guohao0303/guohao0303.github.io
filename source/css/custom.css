@@ -544,3 +544,257 @@ body {
   #personal-home .endnote-mark { font-size: 48px; }
   #personal-home .endnote-links { width: 100%; flex-direction: row; flex-wrap: wrap; }
 }
+
+
+/* =========================================================
+   Anime-journal homepage — layout inspired by Solitude's
+   featured banner + category navigation + editorial feed.
+   Solitude: Apache-2.0; this is an original adaptation,
+   not a copy of its theme files or artwork.
+========================================================= */
+body:has(#anime-journal) #page-header.full_page { display: none !important; }
+body:has(#anime-journal) #content-inner.layout {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body:has(#anime-journal) #body-wrap { background: transparent !important; }
+#anime-journal {
+  --aj-ink: #29283a;
+  --aj-muted: #85849a;
+  --aj-pink: #e99dbb;
+  --aj-blue: #8faed0;
+  --aj-paper: #fffafd;
+  color: var(--aj-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+#anime-journal a { text-decoration: none !important; }
+#anime-journal .aj-hero {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  align-items: center;
+  padding: 110px max(7vw, calc((100vw - 1320px) / 2)) 76px;
+  color: white;
+  background: #25283b;
+}
+#anime-journal .aj-hero-art {
+  position: absolute; inset: 0;
+  background-image: url("https://cdn.pixabay.com/photo/2022/12/01/04/43/girl-7628308_1280.jpg");
+  background-size: cover; background-position: center 48%;
+  transform: scale(1.015);
+  animation: aj-hero-drift 24s ease-in-out infinite alternate;
+}
+#anime-journal .aj-hero-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(20,22,39,.68), rgba(20,22,39,.16) 72%),
+    linear-gradient(0deg, rgba(18,21,39,.68), transparent 48%, rgba(18,21,39,.18));
+}
+#anime-journal .aj-hero-topline,
+#anime-journal .aj-hero-copy,
+#anime-journal .aj-hero-bottom,
+#anime-journal .aj-hero-orbit { position: relative; z-index: 1; }
+#anime-journal .aj-hero-topline {
+  position: absolute; top: 92px; left: max(7vw, calc((100vw - 1320px) / 2)); right: max(7vw, calc((100vw - 1320px) / 2));
+  display: flex; justify-content: space-between;
+  color: rgba(255,255,255,.76); font-size: 11px; letter-spacing: .2em; font-weight: 700;
+}
+#anime-journal .aj-hero-copy { max-width: 760px; margin-top: 28px; }
+#anime-journal .aj-eyebrow {
+  color: #c28eae; font-size: 11px; font-weight: 800; letter-spacing: .2em;
+}
+#anime-journal .aj-hero .aj-eyebrow { color: #f2c2d7; }
+#anime-journal .aj-hero h1 {
+  margin: 24px 0 22px; color: #fff;
+  font-size: clamp(58px, 9vw, 112px); line-height: 1.05;
+  letter-spacing: -.075em; font-weight: 780;
+  text-shadow: 0 10px 45px rgba(0,0,0,.24);
+}
+#anime-journal .aj-hero-copy p {
+  max-width: 510px; color: rgba(255,255,255,.82);
+  font-size: clamp(16px, 1.6vw, 20px); line-height: 1.9;
+}
+#anime-journal .aj-primary-link {
+  display: inline-flex; align-items: center; gap: 26px;
+  margin-top: 24px; padding: 15px 22px;
+  color: #28283a; background: #fff7fb; border-radius: 999px;
+  font-size: 14px; font-weight: 750;
+  box-shadow: 0 12px 36px rgba(0,0,0,.16);
+  transition: transform .25s ease;
+}
+#anime-journal .aj-primary-link:hover { transform: translateY(-4px); }
+#anime-journal .aj-hero-bottom {
+  position: absolute; left: max(7vw, calc((100vw - 1320px) / 2)); right: max(7vw, calc((100vw - 1320px) / 2)); bottom: 34px;
+  display: flex; justify-content: space-between; color: rgba(255,255,255,.7);
+  font-size: 10px; letter-spacing: .18em; font-weight: 700;
+}
+#anime-journal .aj-hero-orbit {
+  position: absolute; right: 13%; top: 43%;
+  color: rgba(255,255,255,.62); font-size: clamp(80px, 14vw, 190px);
+  text-shadow: 0 0 70px rgba(255,220,238,.25);
+  animation: aj-orbit 18s linear infinite;
+}
+#anime-journal .aj-shell {
+  max-width: 1320px; width: calc(100% - 64px);
+  margin: 0 auto; padding: 0 0 90px;
+}
+#anime-journal .aj-category-nav {
+  display: flex; align-items: center; gap: 30px;
+  min-height: 76px; border-bottom: 1px solid rgba(130,119,153,.18);
+}
+#anime-journal .aj-category-nav a {
+  color: #5e6074; font-size: 14px; font-weight: 650;
+  padding: 28px 0; position: relative;
+}
+#anime-journal .aj-category-nav a.is-active { color: #c16e99; }
+#anime-journal .aj-category-nav a.is-active:after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 2px;
+  border-radius: 3px; background: #d78cac;
+}
+#anime-journal .aj-nav-note { margin-left: auto; color: #aaa5b6; font-size: 10px; letter-spacing: .17em; }
+#anime-journal .aj-featured { padding: 86px 0 30px; }
+#anime-journal .aj-section-heading {
+  display: flex; align-items: end; justify-content: space-between; margin-bottom: 26px;
+}
+#anime-journal .aj-section-heading h2 {
+  margin: 10px 0 0; color: #29283a;
+  font-size: clamp(32px, 4vw, 48px); letter-spacing: -.06em; font-weight: 780;
+}
+#anime-journal .aj-index { color: #aaa5b6; font-size: 11px; letter-spacing: .18em; }
+#anime-journal .aj-feature-card {
+  display: grid; grid-template-columns: 1.5fr .85fr;
+  min-height: 410px; overflow: hidden; border-radius: 30px;
+  background: linear-gradient(130deg, #30334c, #59485e);
+  box-shadow: 0 25px 70px rgba(44,37,67,.14);
+}
+#anime-journal .aj-feature-visual {
+  position: relative; display: block; min-height: 410px;
+  background-size: cover; background-position: center;
+}
+#anime-journal .aj-image-label {
+  position: absolute; left: 26px; bottom: 24px; padding: 9px 13px;
+  border: 1px solid rgba(255,255,255,.42); border-radius: 99px;
+  color: white; background: rgba(28,26,46,.32);
+  backdrop-filter: blur(12px); font-size: 10px; letter-spacing: .16em;
+}
+#anime-journal .aj-feature-detail {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 48px; color: white;
+}
+#anime-journal .aj-date { color: #a49eb2; font-size: 11px; letter-spacing: .14em; }
+#anime-journal .aj-feature-detail h3 {
+  margin: 20px 0 14px; color: white; font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.18; letter-spacing: -.05em;
+}
+#anime-journal .aj-feature-detail h3 a { color: white; }
+#anime-journal .aj-feature-detail p { color: rgba(255,255,255,.72); line-height: 1.9; }
+#anime-journal .aj-text-link { display: inline-block; margin-top: 16px; color: #f3bcd5; font-size: 13px; font-weight: 700; }
+#anime-journal .aj-content-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 34px; padding-top: 78px; align-items: start;
+}
+#anime-journal .aj-latest-heading { margin-bottom: 26px; }
+#anime-journal .aj-view-all { color: #bd7297; font-size: 13px; font-weight: 700; }
+#anime-journal .aj-post-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+#anime-journal .aj-post-card {
+  overflow: hidden; border-radius: 22px;
+  background: rgba(255,251,254,.84); border: 1px solid rgba(255,255,255,.82);
+  box-shadow: 0 14px 44px rgba(50,43,70,.08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+#anime-journal .aj-post-card:hover { transform: translateY(-7px); box-shadow: 0 24px 58px rgba(50,43,70,.15); }
+#anime-journal .aj-post-image {
+  position: relative; display: block; height: 230px;
+  background-size: cover; background-position: center;
+}
+#anime-journal .aj-post-number {
+  position: absolute; right: 16px; top: 16px; padding: 7px 10px;
+  color: white; background: rgba(31,31,51,.35); backdrop-filter: blur(10px);
+  border-radius: 99px; font-size: 10px; letter-spacing: .1em;
+}
+#anime-journal .aj-post-body { padding: 22px 24px 26px; }
+#anime-journal .aj-post-body h3 { margin: 10px 0; font-size: 22px; letter-spacing: -.04em; }
+#anime-journal .aj-post-body h3 a { color: #29283a; }
+#anime-journal .aj-post-body p { color: #828196; font-size: 13px; line-height: 1.8; }
+#anime-journal .aj-aside { display: flex; flex-direction: column; gap: 20px; }
+#anime-journal .aj-profile-card {
+  position: relative; overflow: hidden; text-align: center;
+  padding: 0 24px 26px; border-radius: 24px;
+  background: rgba(255,251,254,.86); border: 1px solid white;
+  box-shadow: 0 14px 44px rgba(50,43,70,.08);
+}
+#anime-journal .aj-profile-cover {
+  height: 110px; margin: 0 -24px 0;
+  background: linear-gradient(120deg, rgba(61,52,83,.12), rgba(210,143,177,.18)),
+    url("https://cdn.pixabay.com/photo/2022/12/01/04/43/girl-7628308_1280.jpg") center 48% / cover;
+}
+#anime-journal .aj-avatar {
+  position: relative; width: 94px; height: 94px; margin: -48px auto 12px;
+  object-fit: cover; border: 5px solid #fffafd; border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(39,34,55,.16);
+}
+#anime-journal .aj-profile-name { font-size: 21px; font-weight: 800; }
+#anime-journal .aj-profile-desc { margin: 8px 0 20px; color: #88869b; font-size: 13px; }
+#anime-journal .aj-profile-stats { display: flex; justify-content: space-around; margin-bottom: 20px; }
+#anime-journal .aj-profile-stats div { display: flex; flex-direction: column; gap: 4px; }
+#anime-journal .aj-profile-stats strong { font-size: 19px; }
+#anime-journal .aj-profile-stats span { color: #9995a7; font-size: 11px; }
+#anime-journal .aj-profile-button {
+  display: block; padding: 11px; border-radius: 99px;
+  color: white; background: linear-gradient(100deg, #d88eae, #9b9fce);
+  font-size: 13px; font-weight: 700;
+}
+#anime-journal .aj-aside-note {
+  padding: 24px; border-radius: 22px; background: linear-gradient(145deg,#f8eaf1,#e9edf8);
+}
+#anime-journal .aj-aside-note p { margin: 14px 0; color: #55546c; font-size: 15px; line-height: 1.8; }
+#anime-journal .aj-aside-note span { color: #a27f9a; font-size: 10px; letter-spacing: .16em; }
+#anime-journal .aj-empty { padding: 50px; border-radius: 22px; background: rgba(255,255,255,.7); color: #85849a; }
+#anime-journal .aj-bottom-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  margin-top: 100px; padding: 52px 62px; border-radius: 28px;
+  color: white; background: linear-gradient(110deg,#35344e,#6c5878 60%,#b47b9a);
+  overflow: hidden;
+}
+#anime-journal .aj-bottom-banner h2 { margin: 12px 0 0; color: white; font-size: clamp(34px,4vw,52px); line-height: 1.1; letter-spacing: -.06em; }
+#anime-journal .aj-bottom-banner .aj-eyebrow { color: #f3c8dc; }
+#anime-journal .aj-bottom-banner > a { color: white; font-weight: 700; white-space: nowrap; }
+#anime-journal .aj-bottom-decoration { color: rgba(255,255,255,.25); font-size: 76px; }
+@keyframes aj-hero-drift { from { transform:scale(1.015) translateX(0); } to { transform:scale(1.08) translateX(-1.2%); } }
+@keyframes aj-orbit { to { transform:rotate(360deg); } }
+[data-theme="dark"] #anime-journal { --aj-ink:#f1eff8; }
+[data-theme="dark"] #anime-journal .aj-section-heading h2 { color:#f1eff8; }
+[data-theme="dark"] #anime-journal .aj-category-nav a { color:#d1ccdc; }
+[data-theme="dark"] #anime-journal .aj-post-card,
+[data-theme="dark"] #anime-journal .aj-profile-card { background:rgba(29,29,48,.9); border-color:rgba(255,255,255,.1); }
+[data-theme="dark"] #anime-journal .aj-post-body h3 a,
+[data-theme="dark"] #anime-journal .aj-profile-name { color:#f5f1fa; }
+[data-theme="dark"] #anime-journal .aj-aside-note { background:linear-gradient(145deg,#343044,#293348); }
+[data-theme="dark"] #anime-journal .aj-aside-note p { color:#e3dceb; }
+@media(max-width:900px) {
+  #anime-journal .aj-content-layout { grid-template-columns:1fr; }
+  #anime-journal .aj-aside { display:grid; grid-template-columns:1fr 1fr; }
+  #anime-journal .aj-feature-card { grid-template-columns:1fr; }
+  #anime-journal .aj-feature-visual { min-height:330px; }
+}
+@media(max-width:640px) {
+  #anime-journal .aj-hero { min-height:88svh; padding:110px 26px 80px; }
+  #anime-journal .aj-hero-topline { left:26px; right:26px; top:76px; font-size:9px; }
+  #anime-journal .aj-hero-bottom { left:26px; right:26px; font-size:8px; }
+  #anime-journal .aj-hero-orbit { right:8%; top:26%; opacity:.5; }
+  #anime-journal .aj-shell { width:calc(100% - 32px); }
+  #anime-journal .aj-category-nav { gap:18px; overflow-x:auto; white-space:nowrap; }
+  #anime-journal .aj-nav-note { display:none; }
+  #anime-journal .aj-featured { padding-top:56px; }
+  #anime-journal .aj-feature-detail { padding:30px; }
+  #anime-journal .aj-post-grid { grid-template-columns:1fr; }
+  #anime-journal .aj-aside { grid-template-columns:1fr; }
+  #anime-journal .aj-bottom-banner { padding:34px 28px; flex-wrap:wrap; }
+  #anime-journal .aj-bottom-decoration { font-size:46px; }
+}
