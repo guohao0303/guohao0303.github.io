@@ -800,6 +800,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Page view controls live inside the main content card on inner pages.
   const pageViewTools = document.getElementById('page-view-tools')
+  if (pageViewTools) {
+    const mainContentCard = document.querySelector('#content-inner.layout > .card-widget, #content-inner.layout > #post, #content-inner.layout > .page')
+    if (mainContentCard) mainContentCard.prepend(pageViewTools)
+  }
   pageViewTools && pageViewTools.addEventListener('click', e => {
     const $target = e.target.closest('[id]')
     if ($target && rightSideFn[$target.id]) {
