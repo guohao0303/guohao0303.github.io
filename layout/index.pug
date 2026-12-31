@@ -1,58 +1,104 @@
 extends ../themes/butterfly/layout/includes/layout.pug
 
 block content
-  - page.aside = false
   - const posts = page.posts.data || []
   - const featured = posts[0]
-  - const stories = posts.slice(1)
-  #personal-home
-    section.home-intro
-      .intro-kicker PERSONAL JOURNAL / 2026
-      h2 不止记录生活，<br>也收藏每一次热爱。
-      p 摄影、技术、日常与灵感。这里是一个持续生长的个人空间。
-      a.intro-link(href=url_for('/archives/')) 探索全部文章 <span>↗</span>
+  - const second = posts[1]
+  - const third = posts[2]
+  - const coverOf = (post, fallback) => post && post.cover ? post.cover : fallback
+  - const linkOf = post => post.link || post.path
+  #anime-journal
+    section.aj-hero
+      .aj-hero-art
+      .aj-hero-shade
+      .aj-hero-topline
+        span AJ / PERSONAL JOURNAL
+        span 记录生活 · 收藏热爱
+      .aj-hero-copy
+        .aj-eyebrow 你好，欢迎来到我的小世界
+        h1 热土之上，<br>自由生长。
+        p 在日常的缝隙里，收集光、风景、技术与灵感。
+        a.aj-primary-link(href=url_for('/archives/')) 开始探索 <span>↗</span>
+      .aj-hero-bottom
+        span 01 — A PLACE TO GROW
+        span SCROLL TO EXPLORE ↓
+      .aj-hero-orbit ✳
 
-    if featured
-      - const featureLink = featured.link || featured.path
-      - const featureCover = featured.cover || '/img/lldog.jpg'
-      section.feature-story
-        a.feature-image(href=url_for(featureLink) style="background-image:url('" + url_for(featureCover) + "')")
-        .feature-copy
-          .story-kicker FEATURED STORY
-          h2
-            a(href=url_for(featureLink))= featured.title
-          p= featured.description || '把日常的光影与心情，留在文字和照片里。'
-          a.story-more(href=url_for(featureLink)) 阅读这篇文章 <span>→</span>
+    .aj-shell
+      nav.aj-category-nav
+        a.is-active(href=url_for('/')) 首页
+        a(href=url_for('/archives/')) 全部文章
+        a(href=url_for('/categories/')) 分类
+        a(href=url_for('/tags/')) 标签
+        a(href=url_for('/gallery/')) 相册
+        span.aj-nav-note A LITTLE SPACE OF MY OWN
 
-    section.story-heading
-      div
-        .intro-kicker THE LATEST
-        h2 最近的记录
-      a(href=url_for('/archives/')) 查看全部 <span>↗</span>
-
-    if stories.length
-      .story-grid
-        each article, index in stories
-          - const storyLink = article.link || article.path
-          - const storyCover = article.cover || (index % 2 === 0 ? '/img/lantiancaodi.png' : '/img/xcag.gif')
-          article.story-card
-            a.story-thumb(href=url_for(storyLink) style="background-image:url('" + url_for(storyCover) + "')")
-            .story-card-copy
-              .story-date= date(article.date, 'YYYY.MM.DD')
+      if featured
+        section.aj-featured
+          .aj-section-heading
+            div
+              .aj-eyebrow EDITOR'S PICK
+              h2 本期精选
+            span.aj-index 01 / FEATURE
+          .aj-feature-card
+            a.aj-feature-visual(href=url_for(linkOf(featured)) style="background-image:url('" + url_for(coverOf(featured, '/img/lldog.jpg')) + "')")
+              span.aj-image-label FEATURED STORY
+            .aj-feature-detail
+              .aj-date= date(featured.date, 'YYYY.MM.DD')
               h3
-                a(href=url_for(storyLink))= article.title
-              p= article.description || '记录一个值得留下的瞬间。'
-              a.story-arrow(href=url_for(storyLink)) 阅读文章 →
+                a(href=url_for(linkOf(featured)))= featured.title
+              p= featured.description || '把生活里值得珍藏的瞬间，认真地记录下来。'
+              a.aj-text-link(href=url_for(linkOf(featured))) 阅读完整故事 <span>→</span>
 
-    else
-      .empty-note 更多故事，正在路上。
+      section.aj-content-layout
+        main.aj-main
+          .aj-section-heading.aj-latest-heading
+            div
+              .aj-eyebrow FRESH FROM THE JOURNAL
+              h2 最近的记录
+            a.aj-view-all(href=url_for('/archives/')) 全部文章 ↗
+          if posts.length
+            .aj-post-grid
+              each post, index in posts
+                - const fallback = index % 2 === 0 ? '/img/lantiancaodi.png' : '/img/xcag.gif'
+                - const postCover = coverOf(post, fallback)
+                article.aj-post-card
+                  a.aj-post-image(href=url_for(linkOf(post)) style="background-image:url('" + url_for(postCover) + "')")
+                    span.aj-post-number= '0' + (index + 1)
+                  .aj-post-body
+                    .aj-date= date(post.date, 'YYYY.MM.DD')
+                    h3
+                      a(href=url_for(linkOf(post)))= post.title
+                    p= post.description || '记录一个值得留下的瞬间。'
+                    a.aj-text-link(href=url_for(linkOf(post))) 继续阅读 →
+          else
+            .aj-empty 暂时还没有文章，新的故事正在路上。
 
-    section.home-endnote
-      .endnote-mark ✳
-      .endnote-copy
-        .intro-kicker A LITTLE SPACE OF MY OWN
-        h2 热土之上，<br>自由生长。
-        p 愿一切为之努力的事，皆有所成。
-      .endnote-links
-        a(href=url_for('/gallery/')) 看看相册 ↗
-        a(href=url_for('/categories/')) 浏览分类 ↗
+        aside.aj-aside
+          .aj-profile-card
+            .aj-profile-cover
+            img.aj-avatar(src=url_for(theme.avatar || '/img/bzxj.jpg') alt='头像')
+            .aj-profile-name 呆呆
+            p.aj-profile-desc 记录生活，也记录热爱。
+            .aj-profile-stats
+              div
+                strong= site.posts.length
+                span 文章
+              div
+                strong= site.tags.length
+                span 标签
+              div
+                strong= site.categories.length
+                span 分类
+            a.aj-profile-button(href=url_for('/about/')) 关于我
+          .aj-aside-note
+            .aj-eyebrow LITTLE THOUGHT
+            p “愿一切为之努力的事，皆有所成。”
+            span — KEEP GROWING
+
+      section.aj-bottom-banner
+        .aj-bottom-decoration ✿
+        div
+          .aj-eyebrow UNTIL THE NEXT STORY
+          h2 世界很大，<br>慢慢记录。
+        a(href=url_for('/gallery/')) 去相册看看 ↗
