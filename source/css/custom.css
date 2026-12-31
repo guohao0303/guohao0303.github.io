@@ -89,7 +89,7 @@ html, body {
 }
 
 /* Overlay the translucent navigation on top of the full-screen hero */
-#page-header.full_page {
+#body-wrap:has(#anime-journal) #page-header.full_page {
   position: relative !important;
   z-index: 1000 !important;
   height: 0 !important;
@@ -98,7 +98,7 @@ html, body {
   padding: 0 !important;
   overflow: visible !important;
 }
-#nav {
+#body-wrap:has(#anime-journal) #nav {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -121,7 +121,7 @@ html, body {
 }
 
 /* Inner pages: keep Butterfly's content and move the widget sidebar to the right */
-#body-wrap.page #content-inner.layout,
+#body-wrap.page:not(:has(#anime-journal)) #content-inner.layout,
 #body-wrap.post #content-inner.layout {
   display: flex !important;
   flex-direction: row !important;
@@ -134,7 +134,7 @@ html, body {
   padding: 40px 0 60px !important;
   box-sizing: border-box !important;
 }
-#body-wrap.page #content-inner.layout > #aside-content,
+#body-wrap.page:not(:has(#anime-journal)) #content-inner.layout > #aside-content,
 #body-wrap.post #content-inner.layout > #aside-content {
   order: 2 !important;
   flex: 0 0 300px !important;
@@ -142,20 +142,20 @@ html, body {
   min-width: 0 !important;
   margin: 0 !important;
 }
-#body-wrap.page #content-inner.layout > :first-child:not(#aside-content),
+#body-wrap.page:not(:has(#anime-journal)) #content-inner.layout > :first-child:not(#aside-content),
 #body-wrap.post #content-inner.layout > :first-child:not(#aside-content) {
   order: 1 !important;
   flex: 1 1 0 !important;
   min-width: 0 !important;
 }
 @media (max-width: 900px) {
-  #body-wrap.page #content-inner.layout,
+  #body-wrap.page:not(:has(#anime-journal)) #content-inner.layout,
   #body-wrap.post #content-inner.layout {
     flex-direction: column !important;
     width: calc(100% - 32px) !important;
     gap: 24px !important;
   }
-  #body-wrap.page #content-inner.layout > #aside-content,
+  #body-wrap.page:not(:has(#anime-journal)) #content-inner.layout > #aside-content,
   #body-wrap.post #content-inner.layout > #aside-content {
     flex: 1 1 auto !important;
     width: 100% !important;
