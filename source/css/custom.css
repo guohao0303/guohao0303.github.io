@@ -87,3 +87,35 @@ body{background:var(--aj-paper)!important;color:var(--aj-ink);font-family:-apple
 html, body {
   overflow-x: clip;
 }
+
+/* Overlay the translucent navigation on top of the full-screen hero */
+#page-header.full_page {
+  position: relative !important;
+  z-index: 1000 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+#nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 1001 !important;
+  background: rgba(20, 25, 42, 0.38) !important;
+  backdrop-filter: blur(18px) saturate(145%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%) !important;
+}
+#anime-journal .aj-hero {
+  margin-top: -54px !important;
+  height: calc(100vh + 54px) !important;
+  height: calc(100svh + 54px) !important;
+}
+@media (max-width: 600px) {
+  #anime-journal .aj-hero {
+    margin-top: -50px !important;
+    height: calc(100vh + 50px) !important;
+    height: calc(100svh + 50px) !important;
+  }
+}
