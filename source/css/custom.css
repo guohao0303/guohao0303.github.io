@@ -36,6 +36,28 @@ body {
   background: linear-gradient(115deg, rgba(19,29,48,.30), rgba(29,47,73,.08) 48%, rgba(13,22,38,.24));
   backdrop-filter: saturate(115%);
 }
+/* A second anime landscape appears on inner-page banners */
+#page-header.not-home-page {
+  background-image:
+    linear-gradient(180deg, rgba(10,18,32,.12), rgba(10,18,32,.58)),
+    url("https://cdn.pixabay.com/photo/2024/05/21/16/54/anime-landscape-8778603_1280.jpg") !important;
+  background-size: cover !important;
+  background-position: center 44% !important;
+}
+/* Subtle illustrated detail in the lower-right background */
+#web_bg:before {
+  content: "";
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  width: min(28vw, 420px);
+  height: 25vh;
+  min-height: 170px;
+  border-radius: 24px;
+  background: url("https://cdn.pixabay.com/photo/2022/12/30/15/04/anime-7687170_1280.jpg") center 48% / cover no-repeat;
+  opacity: .28;
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
 /* Cinematic full-bleed homepage hero */
 #page-header.full_page {
   height: min(790px, 88vh) !important;
