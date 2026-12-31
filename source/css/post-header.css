@@ -36,16 +36,18 @@
 }
 
 /* ------------------------------- */
-/* 外层容器 div.avatar-img：控制盒子大小、圆角、裁切 */
+/* 头像采用圆形裁切，保留原图，不额外引入图片资源 */
 .avatar-img {
-  width: 200px !important;
-  height: 170px !important;
-  border-radius: 12px !important;
+  width: 150px !important;
+  height: 150px !important;
+  border-radius: 50% !important;
   overflow: hidden !important;
+  border: 4px solid rgba(255, 255, 255, .78) !important;
+  box-shadow: 0 10px 30px rgba(25, 40, 65, .16) !important;
 }
-/* 里面的 img：填满盒子，不变形 */
 .avatar-img img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  border-radius: 50% !important;
 }
