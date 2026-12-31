@@ -1,0 +1,58 @@
+extends ../themes/butterfly/layout/includes/layout.pug
+
+block content
+  - page.aside = false
+  - const posts = page.posts.data || []
+  - const featured = posts[0]
+  - const stories = posts.slice(1)
+  #personal-home
+    section.home-intro
+      .intro-kicker PERSONAL JOURNAL / 2026
+      h2 不止记录生活，<br>也收藏每一次热爱。
+      p 摄影、技术、日常与灵感。这里是一个持续生长的个人空间。
+      a.intro-link(href=url_for('/archives/')) 探索全部文章 <span>↗</span>
+
+    if featured
+      - const featureLink = featured.link || featured.path
+      - const featureCover = featured.cover || '/img/lldog.jpg'
+      section.feature-story
+        a.feature-image(href=url_for(featureLink) style="background-image:url('" + url_for(featureCover) + "')")
+        .feature-copy
+          .story-kicker FEATURED STORY
+          h2
+            a(href=url_for(featureLink))= featured.title
+          p= featured.description || '把日常的光影与心情，留在文字和照片里。'
+          a.story-more(href=url_for(featureLink)) 阅读这篇文章 <span>→</span>
+
+    section.story-heading
+      div
+        .intro-kicker THE LATEST
+        h2 最近的记录
+      a(href=url_for('/archives/')) 查看全部 <span>↗</span>
+
+    if stories.length
+      .story-grid
+        each article, index in stories
+          - const storyLink = article.link || article.path
+          - const storyCover = article.cover || (index % 2 === 0 ? '/img/lantiancaodi.png' : '/img/xcag.gif')
+          article.story-card
+            a.story-thumb(href=url_for(storyLink) style="background-image:url('" + url_for(storyCover) + "')")
+            .story-card-copy
+              .story-date= date(article.date, 'YYYY.MM.DD')
+              h3
+                a(href=url_for(storyLink))= article.title
+              p= article.description || '记录一个值得留下的瞬间。'
+              a.story-arrow(href=url_for(storyLink)) 阅读文章 →
+
+    else
+      .empty-note 更多故事，正在路上。
+
+    section.home-endnote
+      .endnote-mark ✳
+      .endnote-copy
+        .intro-kicker A LITTLE SPACE OF MY OWN
+        h2 热土之上，<br>自由生长。
+        p 愿一切为之努力的事，皆有所成。
+      .endnote-links
+        a(href=url_for('/gallery/')) 看看相册 ↗
+        a(href=url_for('/categories/')) 浏览分类 ↗
