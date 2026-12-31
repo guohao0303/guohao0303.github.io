@@ -20,8 +20,6 @@ nav:
 menu:
   首页: / || fas fa-house
   归档: /archives/ || fas fa-box-archive
-  分类: /categories/ || fas fa-layer-group
-  标签: /tags/ || fas fa-tags
   相册: /gallery/ || fas fa-images
 
 
