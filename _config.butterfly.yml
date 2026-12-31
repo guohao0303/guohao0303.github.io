@@ -76,7 +76,7 @@ disable_top_img: false
 default_top_img: /img/lantiancaodi.png
 
 # The banner image of index page
-index_img: /img/xcag.gif
+index_img: https://cdn.pixabay.com/photo/2022/12/01/04/43/girl-7628308_1280.jpg
 
 # The banner image of archive page
 archive_img:
@@ -156,7 +156,7 @@ post_meta:
 # The position of site info, eg: 300px/300em/300rem/10%
 index_site_info_top:
 # The height of top_img, eg: 300px/300em/300rem
-index_top_img_height: 52vh
+index_top_img_height: 82vh
 
 # The subtitle on homepage
 subtitle:
