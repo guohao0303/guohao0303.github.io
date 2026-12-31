@@ -720,17 +720,28 @@ document.addEventListener('DOMContentLoaded', () => {
       const $body = document.body
       const newEle = document.createElement('button')
 
+      const handleReadModeKeydown = e => {
+        if (e.key === 'Escape' || e.key === 'Esc' || e.keyCode === 27) {
+          e.preventDefault()
+          exitReadMode()
+        }
+      }
+
       const exitReadMode = () => {
         $body.classList.remove('read-mode')
         newEle.remove()
         newEle.removeEventListener('click', exitReadMode)
+        document.removeEventListener('keydown', handleReadModeKeydown)
       }
 
       $body.classList.add('read-mode')
       newEle.type = 'button'
       newEle.className = 'exit-readmode'
+      newEle.setAttribute('aria-label', '退出阅读模式')
+      newEle.title = '退出阅读模式（Esc）'
       newEle.innerHTML = '<i class="fas fa-sign-out-alt"></i>'
       newEle.addEventListener('click', exitReadMode)
+      document.addEventListener('keydown', handleReadModeKeydown)
       $body.appendChild(newEle)
       btf.addGlobalFn('pjaxSendOnce', exitReadMode, 'exitReadMode')
     },
